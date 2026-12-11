@@ -54,6 +54,7 @@ ul.rules{padding-left:20px;margin:.3em 0}ul.rules li{margin:.25em 0}
 .stamps button.on{box-shadow:inset 0 0 0 2px currentColor}
 .stamps span{line-height:1.3}.stamps em{display:block;font-style:normal;font-size:13px;color:var(--mut)}
 .nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.why{border:2px solid var(--D);border-radius:12px;padding:12px 14px;margin:0 0 12px}.why p{margin:0 0 8px;font-weight:600}.why .opts button{min-height:44px;padding:0 14px}.why button.on{border-color:var(--D);box-shadow:inset 0 0 0 2px var(--D)}
 .fb{border-radius:10px;padding:12px 14px;margin:10px 0;background:var(--card);border-left:6px solid var(--D)}
 .fb.ok{border-color:var(--P)}.fb.ko{border-color:var(--red)}
 details{border-top:1px solid var(--line);margin-top:18px;padding-top:10px}summary{cursor:pointer;font-weight:600;min-height:32px}
@@ -69,6 +70,7 @@ kbd{font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:
 </head>
 <body>
 <main class="wrap">
+<p class="lang" style="text-align:right;margin:0 0 8px"><a href="en.html" style="color:inherit">English version</a></p>
 
 <!-- 1. INICIO -->
 <section id="v-ini">
@@ -81,8 +83,8 @@ kbd{font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:
     <div class="photo" aria-label="Ejemplo de recorte con el cuadro rojo"><img id="hero-img" alt="Ortofoto de ejemplo: prado verde"><div class="sq"></div></div>
   </div>
   <div class="col">
-    <h2>Antes de empezar, dos preguntas</h2>
-    <p class="mut sm">No pedimos nombre, correo ni ningún dato personal. Estas dos respuestas sirven solo para comparar el acuerdo entre grupos.</p>
+    <h2>Antes de empezar, cuatro preguntas</h2>
+    <p class="mut sm">No pedimos nombre, correo ni ningún dato personal. Estas respuestas sirven solo para comparar el acuerdo entre grupos.</p>
     <fieldset id="f-exp"><legend>¿Qué experiencia tienes con prados o con fotos aéreas?</legend>
       <div class="opts">
         <label><input type="radio" name="exp" value="T"> Técnico/a o investigador/a</label>
@@ -90,10 +92,22 @@ kbd{font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:
         <label><input type="radio" name="exp" value="E"> Estudiante del área</label>
         <label><input type="radio" name="exp" value="O"> Ninguna en especial</label>
       </div></fieldset>
+    <fieldset id="f-anios"><legend>¿Cuántos años de experiencia tienes en ese ámbito?</legend>
+      <div class="opts">
+        <label><input type="radio" name="anios" value="0"> Ninguno</label>
+        <label><input type="radio" name="anios" value="1"> De 1 a 5</label>
+        <label><input type="radio" name="anios" value="5"> Más de 5</label>
+      </div></fieldset>
     <fieldset id="f-zona"><legend>¿Conoces la zona (Bizkaia, entorno rural)?</legend>
       <div class="opts">
         <label><input type="radio" name="zona" value="S"> Sí</label>
         <label><input type="radio" name="zona" value="N"> No</label>
+      </div></fieldset>
+    <fieldset id="f-reg"><legend>¿Dónde vives o trabajas?</legend>
+      <div class="opts">
+        <label><input type="radio" name="reg" value="PV"> País Vasco</label>
+        <label><input type="radio" name="reg" value="ES"> Resto de España</label>
+        <label><input type="radio" name="reg" value="OT"> Otro país</label>
       </div></fieldset>
     <div class="nav"><button class="go" id="b-start" disabled>Empezar el tutorial</button><button id="b-resume" class="hide">Seguir donde lo dejé</button></div>
   </div>
@@ -106,15 +120,19 @@ kbd{font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:
   <div class="task">
     <div>
       <div class="photo" id="photo"><img id="t-img" alt="Recorte de ortofoto de 160 × 160 m"><div class="sq"></div><div class="scale" id="t-scale">20 m<i style="width:12.5%"></i></div></div>
-      <div class="nav" style="margin-top:10px"><button id="b-zoom">Ampliar el cuadro</button><span class="mut sm">Teclas: <kbd>P</kbd> <kbd>N</kbd> <kbd>D</kbd> · <kbd>Z</kbd> ampliar · <kbd>←</kbd> anterior</span></div>
+      <div class="nav" style="margin-top:10px"><button id="b-zoom">Ampliar el cuadro</button><span class="mut sm">Teclas: <kbd>P</kbd> <kbd>N</kbd> <kbd>D</kbd> · <kbd>1</kbd>–<kbd>6</kbd> motivo · <kbd>Z</kbd> ampliar · <kbd>←</kbd> anterior</span></div>
     </div>
     <div>
-      <p id="t-help" style="margin-top:0">Mira <b>solo lo que hay dentro del cuadro rojo</b>: un píxel de 10 × 10 m. El resto de la foto es contexto. <span id="t-auto" class="mut">Al elegir una respuesta se pasa solo al siguiente punto; con «Anterior» puedes volver y cambiarla.</span></p>
+      <p id="t-help" style="margin-top:0">Mira <b>solo lo que hay dentro del cuadro rojo</b>: un píxel de 10 × 10 m. El resto de la foto es contexto. <span id="t-auto" class="mut">Al elegir una respuesta se pasa solo al siguiente punto (si eliges D, indica antes el motivo); con «Anterior» puedes volver y cambiarla.</span></p>
       <div class="stamps">
         <button class="p" data-v="P"><b>P</b><span>Prado<em>Prado de siega o pasto mejorado, también segado o seco</em></span></button>
         <button class="n" data-v="N"><b>N</b><span>No prado<em>Bosque, matorral, helechal, jardín, huerta, frutal, camino, edificio…</em></span></button>
         <button class="d" data-v="D"><b>D</b><span>Duda<em>Mezcla o borde (seto, árbol, camino, casa) o no se distingue</em></span></button>
       </div>
+      <div id="t-why" class="why hide"><p>¿Por qué dudas?</p><div class="opts">
+        <button data-r="b">1 · Borde o mezcla</button><button data-r="a">2 · Árbol</button><button data-r="s">3 · Sombra</button>
+        <button data-r="i">4 · Imagen poco clara</button><button data-r="c">5 · Posible cambio de uso</button><button data-r="o">6 · Otro</button>
+      </div></div>
       <div id="t-fb" class="fb hide" aria-live="polite"></div>
       <div class="nav"><button id="b-prev">← Anterior</button><button class="go" id="b-next">Siguiente →</button></div>
       <details id="t-crit"><summary>Criterio completo y casos difíciles</summary>
@@ -166,7 +184,8 @@ const IMGS = {"1": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
 <script>
 {
 const FORM_URL = ""; // enlace al formulario anónimo de envío (Google Forms u otro)
-const VER = "PRADOS1";
+const VER = "PRADOS2";
+const LANG = "ES";
 const IDS = [1,2,4,5,7,9,10,12,14,15,16,18,19,20,21,23,25,27,28,29,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,122,123,124,125,126,127,128,129,130,131,132,133,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150];
 const TUT = [
  [11,"P","Prado verde y homogéneo: hierba continua, sin matorral."],
@@ -183,7 +202,7 @@ const TUT = [
  [22,"N","Edificios y arbolado."]
 ];
 const NAME = {P:"P · Prado",N:"N · No prado",D:"D · Duda"};
-const KEY = "prados-etiquetado-v1";
+const KEY = "prados-etiquetado-v2";
 const $ = s => document.querySelector(s);
 const img = id => IMGS[id];
 
@@ -191,22 +210,23 @@ let S = null;
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch(e) { return null; } };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const fresh = () => ({exp:"", zona:"", order:shuffle(IDS), ans:{}, tut:{}, mode:"ini", i:0, t0:0, secs:0, com:""});
+const fresh = () => ({exp:"", zona:"", order:shuffle(IDS), ans:{}, tut:{}, mode:"ini", i:0, t0:0, secs:0, com:"", anios:"", reg:"", dev:"", t:{}, z:{}, dr:{}, ch:0});
 
 function show(v){ for (const s of ["ini","task","mid","end"]) $("#v-"+s).classList.toggle("hide", s !== v); S.mode = v === "task" ? S.mode : v; save(); window.scrollTo(0,0); }
 
 /* --- inicio --- */
 $("#hero-img").src = img(11);
-const chk = () => { $("#b-start").disabled = !(document.querySelector("input[name=exp]:checked") && document.querySelector("input[name=zona]:checked")); };
+const RAD = ["exp","anios","zona","reg"];
+const chk = () => { $("#b-start").disabled = !RAD.every(n => document.querySelector("input[name=" + n + "]:checked")); };
 document.querySelectorAll("input[type=radio]").forEach(r => r.addEventListener("change", chk));
 $("#b-start").addEventListener("click", () => {
-  S.exp = document.querySelector("input[name=exp]:checked").value;
-  S.zona = document.querySelector("input[name=zona]:checked").value;
+  for (const n of RAD) S[n] = document.querySelector("input[name=" + n + "]:checked").value;
+  try { S.dev = (matchMedia("(pointer:coarse)").matches || Math.min(screen.width, screen.height) < 700) ? "M" : "P"; } catch(e) { S.dev = "?"; }
   S.mode = "tut"; S.i = 0; save(); show("task"); render();
 });
 
 /* --- vista de tarea --- */
-let zoom = false, tick = null;
+let zoom = false, tick = null, lastId = null, lastAct = Date.now();
 const list = () => S.mode === "tut" ? TUT.map(t => t[0]) : S.order;
 function render(){
   const L = list(), id = L[S.i], tut = S.mode === "tut";
@@ -215,6 +235,7 @@ function render(){
   const done = tut ? Object.keys(S.tut).length : Object.keys(S.ans).length;
   $("#t-count").textContent = (S.i + 1) + " de " + L.length + (tut ? "" : " · " + done + " respondidos");
   $("#t-bar").style.width = (100 * done / L.length) + "%";
+  if (id !== lastId) { lastId = id; setZoom(false); }
   $("#t-img").src = img(id);
   if (L[S.i+1]) { const pre = new Image(); pre.src = img(L[S.i+1]); }
   document.querySelectorAll(".stamps button").forEach(b => { b.classList.toggle("on", b.dataset.v === v); b.setAttribute("aria-pressed", b.dataset.v === v); });
@@ -227,36 +248,50 @@ function render(){
   $("#t-help").classList.toggle("hide", !tut && S.i > 2);
   $("#t-auto").classList.toggle("hide", tut);
   $("#b-prev").disabled = S.i === 0;
-  $("#b-next").disabled = !v;
-  $("#b-next").classList.toggle("hide", !tut && !v);
+  const needWhy = !tut && v === "D";
+  $("#t-why").classList.toggle("hide", !needWhy);
+  document.querySelectorAll("#t-why button").forEach(b => { const on = needWhy && S.dr[id] === b.dataset.r; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  const ready = v && (!needWhy || S.dr[id]);
+  $("#b-next").disabled = !ready;
+  $("#b-next").classList.toggle("hide", !tut && !ready);
   $("#b-next").textContent = S.i === L.length - 1 ? (tut ? "Terminar el tutorial" : "Terminar") : "Siguiente →";
 }
 function pick(v){
   const tut = S.mode === "tut", id = list()[S.i];
   if (tut) { if (S.tut[id]) return; S.tut[id] = v; save(); render(); return; }
-  S.ans[id] = v; save(); render();
+  if (S.ans[id] && S.ans[id] !== v) S.ch = (S.ch || 0) + 1;
+  S.ans[id] = v; if (v !== "D") delete S.dr[id]; save(); render();
+  if (v !== "D") setTimeout(() => { if (S.mode === "lab" && list()[S.i] === id) next(); }, 180);
+}
+function why(r){
+  const id = list()[S.i];
+  if (S.mode !== "lab" || S.ans[id] !== "D") return;
+  S.dr[id] = r; save(); render();
   setTimeout(() => { if (S.mode === "lab" && list()[S.i] === id) next(); }, 180);
 }
 function next(){
   const L = list();
   if (!(S.mode === "tut" ? S.tut : S.ans)[L[S.i]]) return;
+  if (S.mode === "lab" && S.ans[L[S.i]] === "D" && !S.dr[L[S.i]]) return;
   if (S.i < L.length - 1) { S.i++; save(); render(); return; }
   if (S.mode === "tut") { const ok = TUT.filter(t => S.tut[t[0]] === t[1]).length; S.tutScore = ok; $("#m-score").textContent = "Has acertado " + ok + " de 12 ejemplos. Las respuestas de referencia te sirven de guía para el resto."; show("mid"); return; }
-  const miss = S.order.findIndex(id => !S.ans[id]);
+  const miss = S.order.findIndex(id => !S.ans[id] || (S.ans[id] === "D" && !S.dr[id]));
   if (miss >= 0) { S.i = miss; save(); render(); return; }
   finish();
 }
 function prev(){ if (S.i > 0) { S.i--; save(); render(); } }
 document.querySelectorAll(".stamps button").forEach(b => b.addEventListener("click", () => pick(b.dataset.v)));
+document.querySelectorAll("#t-why button").forEach(b => b.addEventListener("click", () => why(b.dataset.r)));
 $("#b-next").addEventListener("click", next);
 $("#b-prev").addEventListener("click", prev);
-const setZoom = z => { zoom = z; $("#photo").classList.toggle("z", z); $("#b-zoom").textContent = z ? "Ver contexto" : "Ampliar el cuadro"; $("#t-scale").innerHTML = z ? "8 m<i style=\"width:12.5%\"></i>" : "20 m<i style=\"width:12.5%\"></i>"; };
+const setZoom = z => { zoom = z; if (z && S && S.mode === "lab") { S.z[S.order[S.i]] = 1; save(); } $("#photo").classList.toggle("z", z); $("#b-zoom").textContent = z ? "Ver contexto" : "Ampliar el cuadro"; $("#t-scale").innerHTML = z ? "8 m<i style=\"width:12.5%\"></i>" : "20 m<i style=\"width:12.5%\"></i>"; };
 $("#b-zoom").addEventListener("click", () => setZoom(!zoom));
 document.addEventListener("keydown", e => {
   if ($("#v-task").classList.contains("hide") || (e.target.closest && e.target.closest("textarea,input")) || e.ctrlKey || e.metaKey || e.altKey) return;
   const k = e.key.toUpperCase();
   if (k === "P" || k === "N" || k === "D") { e.preventDefault(); pick(k); }
   else if (k === "Z") setZoom(!zoom);
+  else if (/^[1-6]$/.test(e.key)) why("basico"[+e.key - 1]);
   else if (e.key === "ArrowLeft") prev();
   else if (e.key === "ArrowRight" || e.key === "Enter") next();
 });
@@ -266,13 +301,22 @@ $("#b-go").addEventListener("click", () => { S.mode = "lab"; S.i = 0; if (!S.t0)
 $("#b-retut").addEventListener("click", () => { S.mode = "tut"; S.i = 0; save(); show("task"); render(); });
 
 /* --- tiempo activo (solo con la pestaña visible) --- */
-tick = setInterval(() => { if (S && S.mode === "lab" && !document.hidden) { S.secs = (S.secs || 0) + 5; save(); } }, 5000);
+/* un segundo más al punto en pantalla; se para si la pestaña está oculta o tras 90 s sin tocar nada */
+for (const ev of ["click","keydown","touchstart","pointermove","wheel"]) document.addEventListener(ev, () => { lastAct = Date.now(); }, {passive:true});
+let nTick = 0;
+tick = setInterval(() => {
+  if (!S || S.mode !== "lab" || document.hidden || $("#v-task").classList.contains("hide") || Date.now() - lastAct > 90000) return;
+  const id = S.order[S.i]; S.t[id] = (S.t[id] || 0) + 1; S.secs = (S.secs || 0) + 1;
+  if (++nTick % 5 === 0) save();
+}, 1000);
 
 /* --- final --- */
 function code(){
-  const r = IDS.map(id => S.ans[id] || "-").join("");
+  const r = IDS.map(id => S.ans[id] === "D" ? (S.dr[id] || "D") : (S.ans[id] || "-")).join("");
+  const tt = IDS.map(id => Math.min(S.t[id] || 0, 1295).toString(36).padStart(2, "0")).join("");
+  let zm = ""; for (let k = 0; k < IDS.length; k += 4) { let h = 0; for (let j = 0; j < 4; j++) if (S.z[IDS[k + j]]) h |= 8 >> j; zm += h.toString(16); }
   const com = (S.com || "").replace(/[|\r\n]+/g, " ").trim();
-  return [VER, "E=" + S.exp, "Z=" + S.zona, "TUT=" + (S.tutScore ?? TUT.filter(t => S.tut[t[0]] === t[1]).length), "MIN=" + Math.round((S.secs || 0) / 60), "R=" + r, "C=" + com].join("|");
+  return [VER, "L=" + LANG, "E=" + S.exp, "Y=" + S.anios, "Z=" + S.zona, "RG=" + S.reg, "DEV=" + S.dev, "TUT=" + (S.tutScore ?? TUT.filter(t => S.tut[t[0]] === t[1]).length), "MIN=" + Math.round((S.secs || 0) / 60), "CH=" + (S.ch || 0), "R=" + r, "T=" + tt, "ZM=" + zm, "C=" + com].join("|");
 }
 function finish(){
   S.mode = "end"; save(); show("end");
@@ -300,8 +344,7 @@ $("#b-reset").addEventListener("click", () => {
 /* --- arranque --- */
 S = load();
 if (!S || !Array.isArray(S.order) || S.order.length !== IDS.length) S = fresh();
-if (S.exp) { const r = document.querySelector("input[name=exp][value=" + S.exp + "]"); if (r) r.checked = true; }
-if (S.zona) { const r = document.querySelector("input[name=zona][value=" + S.zona + "]"); if (r) r.checked = true; }
+for (const n of RAD) if (S[n]) { const r = document.querySelector("input[name=" + n + "][value='" + S[n] + "']"); if (r) r.checked = true; }
 chk();
 const was = S.mode;
 if (was === "end") finish();
